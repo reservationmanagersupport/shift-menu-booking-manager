@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shift & Menu Booking Manager is a Google Sheets add-on for salons, tutoring centers, private lessons, and consultation services to manage staff shifts, service durations, Google Forms synchronization, and automated booking emails.">
+  <meta property="og:site_name" content="Shift & Menu Booking Manager">
+  <meta property="og:title" content="Shift & Menu Booking Manager">
+  <meta property="og:description" content="Manage staff shifts, duration-based time slots, Google Forms sync, daily schedules, and email notifications directly inside Google Sheets.">
+  <title>Shift &amp; Menu Booking Manager</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: #202124;
+      background-color: #f8f9fa;
+      margin: 0;
+      padding: 0;
+      line-height: 1.65;
+    }
+    .container {
+      max-width: 880px;
+      margin: 40px auto;
+      background: #ffffff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    header {
+      border-bottom: 1px solid #e0e0e0;
+      padding-bottom: 24px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 2rem;
+      color: #4f46e5;
+    }
+    .short-desc {
+      font-size: 1.12rem;
+      color: #3c4043;
+      margin: 0;
+    }
+    h2 {
+      font-size: 1.35rem;
+      margin-top: 34px;
+      margin-bottom: 14px;
+      color: #202124;
+      border-left: 4px solid #4f46e5;
+      padding-left: 12px;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    .feature-item {
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #f1f3f4;
+    }
+    .feature-item:last-child {
+      border-bottom: none;
+    }
+    .feature-item h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.08rem;
+      color: #202124;
+    }
+    .feature-item p {
+      margin: 0;
+      color: #3c4043;
+    }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid #e0e0e0;
+      font-size: 0.92rem;
+      color: #5f6368;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a {
+      color: #4f46e5;
+      text-decoration: none;
+      margin-right: 16px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Shift &amp; Menu Booking Manager</h1>
+      <p class="short-desc"><strong>Shift &amp; Menu Booking Manager</strong> is a Google Sheets add-on designed for salons, tutoring centers, private lessons, and consultation services to manage staff shifts, service durations, Google Forms synchronization, daily schedules, and automated booking notifications.</p>
+    </header>
+
+    <section>
+      <h2>Purpose of the Application</h2>
+      <p>The primary purpose of <strong>Shift &amp; Menu Booking Manager</strong> is to help service providers and educators run appointment scheduling directly inside Google Sheets without managing separate booking portals or losing control of their customer records.</p>
+      <p>Common use cases include:</p>
+      <ul>
+        <li><strong>Salons &amp; Spas:</strong> Coordinate stylist or therapist shifts, service durations (such as 60, 90, or 120 minutes), daily chair/staff timelines, and appointment confirmations or reminders.</li>
+        <li><strong>Tutoring &amp; Academic Consultations:</strong> Schedule parent-teacher meetings, trial lessons, or study consultations by instructor availability and session length.</li>
+        <li><strong>Private Lessons &amp; Classes:</strong> Manage music, language, skill lessons, or coaching sessions with automatic form slot updates and day-before reminders.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Key Features</h2>
+
+      <div class="feature-item">
+        <h3>Daily Staff Schedule Timeline</h3>
+        <p>Visualize shifts, available openings, and confirmed appointments side by side by staff member and time of day.</p>
+      </div>
+
+      <div class="feature-item">
+        <h3>Shift &amp; Duration-Aware Slot Calculation</h3>
+        <p>Add shifts by staff member, date, time range, and interval, and automatically calculate open slots that fit each menu's duration without overlapping existing bookings or cutoff rules.</p>
+      </div>
+
+      <div class="feature-item">
+        <h3>Google Forms Auto-Creation &amp; Synchronization</h3>
+        <p>Generate and sync New Booking Forms and Cancellation Forms so available time slots and active menus stay up to date.</p>
+      </div>
+
+      <div class="feature-item">
+        <h3>Reservation Management &amp; Automated Emails</h3>
+        <p>Track bookings, process cancellations, send manual messages, and deliver automated booking confirmations, cancellation notices, and daily day-before reminders.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>How Shift &amp; Menu Booking Manager Uses Google APIs</h2>
+      <p>Shift &amp; Menu Booking Manager accesses Google services strictly to operate its scheduling features inside the user's spreadsheet:</p>
+      <ul>
+        <li><strong>Google Sheets:</strong> Creates and updates <code>Staff</code>, <code>Shifts</code>, <code>Menus</code>, <code>Bookings</code>, and <code>Settings</code> tabs inside the user's spreadsheet.</li>
+        <li><strong>Google Forms:</strong> Creates and synchronizes booking and cancellation forms and processes submitted form entries.</li>
+        <li><strong>Mail Service:</strong> Sends booking confirmations, cancellation notices, and scheduled day-before reminder emails.</li>
+        <li><strong>User Email &amp; License Check:</strong> Retrieves the active user's email address solely to verify subscription plan status (Free Trial vs. Paid Pass) via HTTPS.</li>
+      </ul>
+      <p>All shift, menu, and reservation data stays inside the user's own Google Spreadsheet and linked Google Forms. We do not sell user data, use Google APIs for AI model training, or engage in prohibited content, in compliance with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>.</p>
+    </section>
+
+    <section>
+      <h2>Support &amp; Contact</h2>
+      <p>Developer: Shift &amp; Menu Booking Manager Team<br>
+      Email: <a href="mailto:reservation.manager.support@gmail.com">reservation.manager.support@gmail.com</a></p>
+    </section>
+
+    <footer>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+      </div>
+      <div>&copy; 2026 Shift &amp; Menu Booking Manager</div>
+    </footer>
+  </div>
+</body>
+</html>
