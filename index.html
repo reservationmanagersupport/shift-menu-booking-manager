@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="Hk1N79cnQUFXNnKPsro9VWz24NXuYfVf6IHEB6dm-1k" />
-  <meta name="description" content="Shift & Menu Booking Manager is a Google Sheets add-on for salons, tutoring centers, private lessons, and consultation services to manage staff shifts, service durations, Google Forms synchronization, and automated booking emails.">
-  <meta property="og:site_name" content="Shift & Menu Booking Manager">
-  <meta property="og:title" content="Shift & Menu Booking Manager">
+  <meta name="google-site-verification" content="-c6O6XczB38n9fYl4Z5KFFSU2LwdJq8b4wwj_nvOICg" />
+  <meta name="description" content="Shift and Menu Booking Manager is a Google Sheets add-on for salons, tutoring centers, private lessons, and consultation services to manage staff shifts, service durations, Google Forms synchronization, and automated booking emails.">
+  <meta property="og:site_name" content="Shift and Menu Booking Manager">
+  <meta property="og:title" content="Shift and Menu Booking Manager">
   <meta property="og:description" content="Manage staff shifts, duration-based time slots, Google Forms sync, daily schedules, and email notifications directly inside Google Sheets.">
-  <title>Shift &amp; Menu Booking Manager</title>
+  <title>Shift and Menu Booking Manager</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -89,6 +89,17 @@
       font-size: 0.88rem;
       color: #5f6368;
     }
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .screenshot-grid .screenshot img {
+      max-height: 360px;
+      object-fit: contain;
+      background-color: #f8f9fa;
+    }
     footer {
       margin-top: 44px;
       padding-top: 20px;
@@ -135,13 +146,13 @@
 <body>
   <div class="container">
     <header>
-      <h1>Shift &amp; Menu Booking Manager</h1>
-      <p class="short-desc"><strong>Shift &amp; Menu Booking Manager</strong> is a Google Sheets add-on designed for salons, tutoring centers, private lessons, and consultation services to manage staff shifts, service durations, Google Forms synchronization, daily schedules, and automated booking notifications.</p>
+      <h1>Shift and Menu Booking Manager</h1>
+      <p class="short-desc"><strong>Shift and Menu Booking Manager</strong> is a Google Sheets add-on designed for salons, tutoring centers, private lessons, and consultation services to manage staff shifts, service durations, Google Forms synchronization, daily schedules, and automated booking notifications.</p>
     </header>
 
     <section>
       <h2>Purpose of the Application</h2>
-      <p>The primary purpose of <strong>Shift &amp; Menu Booking Manager</strong> is to help service providers and educators run appointment scheduling directly inside Google Sheets without managing separate booking portals or losing control of their customer records.</p>
+      <p>The primary purpose of <strong>Shift and Menu Booking Manager</strong> is to help service providers and educators run appointment scheduling directly inside Google Sheets without managing separate booking portals or losing control of their customer records. It is strictly a scheduling utility and does not provide AI content generation or external media creation features.</p>
       <p>Common use cases include:</p>
       <ul>
         <li><strong>Salons &amp; Spas:</strong> Coordinate stylist or therapist shifts, service durations (such as 60, 90, or 120 minutes), daily chair/staff timelines, and appointment confirmations or reminders.</li>
@@ -181,6 +192,25 @@
       </div>
 
       <div class="feature-item">
+        <h3>Customer-Facing Google Booking Form Flow</h3>
+        <p>Customers enter their contact details, choose a menu with its duration, and pick from real-time available time slots matched to the selected menu's length and staff availability.</p>
+        <div class="screenshot-grid">
+          <figure class="screenshot">
+            <img src="./form1.png" alt="Google Booking Form Step 1: Customer name, email, phone, and notes" loading="lazy">
+            <figcaption>Step 1: Enter customer contact details and requests.</figcaption>
+          </figure>
+          <figure class="screenshot">
+            <img src="./form2.png" alt="Google Booking Form Step 2: Select a service menu with duration" loading="lazy">
+            <figcaption>Step 2: Select a synced service menu and duration.</figcaption>
+          </figure>
+          <figure class="screenshot">
+            <img src="./form3.png" alt="Google Booking Form Step 3: Select a duration-matched available time slot" loading="lazy">
+            <figcaption>Step 3: Choose an open time slot filtered by menu duration and staff shift.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="feature-item">
         <h3>Reservation Management &amp; Automated Emails</h3>
         <p>Track bookings, process cancellations, send manual messages, and deliver automated booking confirmations, cancellation notices, and daily day-before reminders.</p>
         <figure class="screenshot">
@@ -191,20 +221,20 @@
     </section>
 
     <section>
-      <h2>How Shift &amp; Menu Booking Manager Uses Google APIs</h2>
-      <p>Shift &amp; Menu Booking Manager accesses Google services strictly to operate its scheduling features inside the user's spreadsheet:</p>
+      <h2>How Shift and Menu Booking Manager Uses Google APIs</h2>
+      <p>Shift and Menu Booking Manager accesses Google services strictly to operate its scheduling features inside the user's spreadsheet:</p>
       <ul>
         <li><strong>Google Sheets:</strong> Creates and updates <code>Staff</code>, <code>Shifts</code>, <code>Menus</code>, <code>Bookings</code>, and <code>Settings</code> tabs inside the user's spreadsheet.</li>
         <li><strong>Google Forms:</strong> Creates and synchronizes booking and cancellation forms and processes submitted form entries.</li>
         <li><strong>Mail Service:</strong> Sends booking confirmations, cancellation notices, and scheduled day-before reminder emails.</li>
         <li><strong>User Email &amp; License Check:</strong> Retrieves the active user's email address solely to verify subscription plan status (Free Trial vs. Paid Pass) via HTTPS.</li>
       </ul>
-      <p>All shift, menu, and reservation data stays inside the user's own Google Spreadsheet and linked Google Forms. We do not sell user data, use Google APIs for AI model training, or engage in prohibited content, in compliance with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>.</p>
+      <p>All shift, menu, and reservation data stays inside the user's own Google Spreadsheet and linked Google Forms. Shift and Menu Booking Manager does not use AI to generate images, videos, or scenarios, and strictly prohibits any use of Google APIs for non-consensual intimate imagery (AI NCII), deepfakes, harassment, or other abusive purposes. We do not sell user data, use Google APIs for AI model training, or engage in prohibited content, in compliance with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>.</p>
     </section>
 
     <section>
       <h2>Support &amp; Contact</h2>
-      <p>Developer: Shift &amp; Menu Booking Manager Team<br>
+      <p>Developer: Shift and Menu Booking Manager Team<br>
       Email: <a href="mailto:reservation.manager.support@gmail.com">reservation.manager.support@gmail.com</a></p>
     </section>
 
@@ -213,7 +243,7 @@
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
       </div>
-      <div>&copy; 2026 Shift &amp; Menu Booking Manager</div>
+      <div>&copy; 2026 Shift and Menu Booking Manager</div>
     </footer>
   </div>
 
