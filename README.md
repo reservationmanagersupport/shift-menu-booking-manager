@@ -1,2 +1,2 @@
-# shift-menu-booking-manager
-shift-menu-booking-manager
+# Shift and Menu Booking Manager
+Shift and Menu Booking Manager
