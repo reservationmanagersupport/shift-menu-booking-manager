@@ -56,8 +56,8 @@
       margin-bottom: 8px;
     }
     .feature-item {
-      margin-bottom: 20px;
-      padding-bottom: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 24px;
       border-bottom: 1px solid #f1f3f4;
     }
     .feature-item:last-child {
@@ -69,8 +69,25 @@
       color: #202124;
     }
     .feature-item p {
-      margin: 0;
+      margin: 0 0 14px 0;
       color: #3c4043;
+    }
+    .screenshot {
+      margin: 0;
+    }
+    .screenshot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      cursor: zoom-in;
+    }
+    .screenshot figcaption {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: #5f6368;
     }
     footer {
       margin-top: 44px;
@@ -90,6 +107,28 @@
     }
     footer a:hover {
       text-decoration: underline;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.is-open {
+      display: flex;
+    }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
+      background: #fff;
     }
   </style>
 </head>
@@ -117,21 +156,37 @@
       <div class="feature-item">
         <h3>Daily Staff Schedule Timeline</h3>
         <p>Visualize shifts, available openings, and confirmed appointments side by side by staff member and time of day.</p>
+        <figure class="screenshot">
+          <img src="./schedule.png" alt="Daily Staff Schedule timeline showing open slots and confirmed bookings by staff member" loading="lazy">
+          <figcaption>Schedule tab: Daily timeline of shifts, open slots, and confirmed reservations.</figcaption>
+        </figure>
       </div>
 
       <div class="feature-item">
         <h3>Shift &amp; Duration-Aware Slot Calculation</h3>
         <p>Add shifts by staff member, date, time range, and interval, and automatically calculate open slots that fit each menu's duration without overlapping existing bookings or cutoff rules.</p>
+        <figure class="screenshot">
+          <img src="./shifts.png" alt="Shifts tab for adding auto-syncing staff shifts and managing registered shifts" loading="lazy">
+          <figcaption>Shifts tab: Register shifts with start/end times and step intervals, with automatic form sync.</figcaption>
+        </figure>
       </div>
 
       <div class="feature-item">
-        <h3>Google Forms Auto-Creation &amp; Synchronization</h3>
-        <p>Generate and sync New Booking Forms and Cancellation Forms so available time slots and active menus stay up to date.</p>
+        <h3>Menus, Staff &amp; Google Forms Synchronization</h3>
+        <p>Manage service menus with duration settings and staff members, and generate/sync Google Forms so available time slots and active menus stay up to date.</p>
+        <figure class="screenshot">
+          <img src="./menus%20and%20staff.png" alt="Menus and Staff tab showing menu durations, staff list, and Google Form sync status" loading="lazy">
+          <figcaption>Menus &amp; Staff tab: Configure menu durations, staff roles, and live form sync status.</figcaption>
+        </figure>
       </div>
 
       <div class="feature-item">
         <h3>Reservation Management &amp; Automated Emails</h3>
         <p>Track bookings, process cancellations, send manual messages, and deliver automated booking confirmations, cancellation notices, and daily day-before reminders.</p>
+        <figure class="screenshot">
+          <img src="./booking.png" alt="Bookings tab listing reservations, status badges, email status, and mail/cancel actions" loading="lazy">
+          <figcaption>Bookings tab: Review reservations, email delivery status, and trigger manual mail or cancellations.</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -161,5 +216,33 @@
       <div>&copy; 2026 Shift &amp; Menu Booking Manager</div>
     </footer>
   </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged screenshot">
+    <img id="lightbox-img" src="" alt="">
+  </div>
+
+  <script>
+    (function () {
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightbox-img');
+      document.querySelectorAll('.screenshot img').forEach((img) => {
+        img.addEventListener('click', () => {
+          lightboxImg.src = img.currentSrc || img.src;
+          lightboxImg.alt = img.alt;
+          lightbox.classList.add('is-open');
+        });
+      });
+      lightbox.addEventListener('click', () => {
+        lightbox.classList.remove('is-open');
+        lightboxImg.src = '';
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('is-open')) {
+          lightbox.classList.remove('is-open');
+          lightboxImg.src = '';
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
