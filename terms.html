@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Terms of Service for Shift & Menu Booking Manager Google Sheets add-on.">
   <meta property="og:site_name" content="Shift & Menu Booking Manager">
-  <meta property="og:title" content="Terms of Service - Shift & Menu Booking Manager">
+  <meta property="og:title" content="Terms of Service - Shift &amp; Menu Booking Manager">
   <title>Terms of Service - Shift &amp; Menu Booking Manager</title>
   <style>
     body {
@@ -80,7 +80,7 @@
   <div class="container">
     <header>
       <h1>Terms of Service</h1>
-      <p class="updated">Application: Shift &amp; Menu Booking Manager &middot; Last Updated: December 11, 2026</p>
+      <p class="updated">Application: Shift &amp; Menu Booking Manager &middot; Last Updated: December 13, 2026</p>
     </header>
 
     <section>
@@ -95,16 +95,22 @@
     <section>
       <h2>2. Plans, Free Trial &amp; Paid Subscription</h2>
       <ul>
-        <li><strong>Free Plan:</strong> Allows management of up to the free-tier limit (e.g., 5 active shift/staff slots) at no charge.</li>
-        <li><strong>Paid Pass:</strong> Unlocks unlimited active shifts and staff members upon subscription verification via your Google account email address.</li>
-        <li>We reserve the right to update plan features or pricing with reasonable advance notice.</li>
+        <li>Free Trial: Allows up to 5 active shifts or staff slots at no charge. You must verify the Add-on's specifications, behavior, form synchronization, booking registration, cancellation flow, and email delivery on the Free Trial before purchasing a paid pass or starting full operation.</li>
+        <li>Paid Pass: Unlocks expanded usage upon license verification tied to your Google Account email address. License checks rely on account email resolution and external verification endpoints, so shared accounts, aliases, outages, endpoint changes, caching, or network issues may temporarily reflect Free Trial status.</li>
+        <li>Operational &amp; Scale Limits: Performance depends on Google Sheets, Google Forms, Google Apps Script execution limits, and lock contention. Creating a large number of time slots or handling heavy concurrent traffic may slow down synchronization, delay processing, or cause temporary failures.</li>
+        <li>Slot Volume &amp; Contention Risk: Creating too many time slots or shifts increases lock contention, Google Forms synchronization delays, and booking or scheduling conflicts—especially when multiple reservations are submitted around overlapping slots.</li>
+        <li>Changes to Plans: Plan features, limits, and pricing may be updated from time to time with reasonable advance notice.</li>
       </ul>
     </section>
 
     <section>
-      <h2>3. User Responsibilities</h2>
+      <h2>3. User Responsibilities &amp; Functional Limitations</h2>
       <ul>
-        <li>You are responsible for maintaining accurate shift schedules, menu durations, and contact settings inside your spreadsheet.</li>
+        <li>You are responsible for maintaining accurate shift schedules, menu durations, contact settings, and <code>WEB_APP_URL</code> configuration inside your spreadsheet, and for confirming that all specifications fit your salon's workflow on the Free Trial first.</li>
+        <li>Initial Setup &amp; Sheet Maintenance: Initial setup may seed sample staff, menus, or shifts and clean up blank default-named tabs. Review generated sheets, forms, and triggers before accepting real customer bookings.</li>
+        <li>Post-Submission Conflict Evaluation: Reservations are validated upon form submission rather than via real-time temporary holds or seat/equipment capacity locks. Concurrent bookings, multi-staff/assistant workflows, buffer times, or stale form choices may result in rejection or overbooking.</li>
+        <li>Form Sync &amp; Display Constraints: Form synchronization can fail partially or lag behind spreadsheet edits; the timeline view and date helpers may also reflect fixed display ranges, cached license states, or time-zone differences between client and server.</li>
+        <li>Cancellation &amp; Access Control: Cancellation via link or form and spreadsheet-based panel access do not provide enterprise role-based access control, strict multi-factor verification, or tamper-proof audit trails. Batch actions in the panel may execute without secondary confirmation prompts.</li>
         <li>You agree to use the Add-on's automated and manual email features in compliance with applicable anti-spam laws and Google Workspace quotas.</li>
         <li>You must not use the Add-on for unlawful activities, harassment, unsolicited bulk messaging, or generating harmful/non-consensual content.</li>
       </ul>
@@ -112,12 +118,13 @@
 
     <section>
       <h2>4. Third-Party Platform Dependency</h2>
-      <p>The Add-on operates on Google Apps Script, Google Sheets, Google Forms, and Google Mail services. Service availability and daily email or trigger quotas are subject to Google Workspace terms and platform limits.</p>
+      <p>The Add-on operates on Google Apps Script, Google Sheets, Google Forms, Google Mail services, and external license verification endpoints. Service availability, trigger execution, and daily email quotas are subject to third-party terms, outages, and platform limits.</p>
     </section>
 
     <section>
       <h2>5. Disclaimer of Warranties &amp; Limitation of Liability</h2>
-      <p>The Add-on is provided on an "as is" and "as available" basis without warranties of any kind, express or implied. To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, consequential, or business-interruption damages—including missed appointments, scheduling conflicts, or undelivered emails—arising from the use or inability to use the Add-on.</p>
+      <p>The Add-on is provided on an "as is" and "as available" basis without warranties of any kind, express or implied. To the maximum extent permitted by applicable law, the developer shall not be liable for any indirect, incidental, consequential, or business-interruption damages—including missed appointments, slot or booking conflicts caused by excessive slot counts, lock timeouts, overbookings, unauthorized or mistaken cancellations, unintended sample data or tab cleanup, unsynced form choices, batch-operation mistakes, license verification discrepancies, undelivered emails, or unmet workflow expectations that could have been checked on the Free Trial—arising from the use or inability to use the Add-on.</p>
+      <p>Email and reminder delivery are not guaranteed: dispatch status ("Sent") only reflects acceptance by the mail API rather than inbox delivery, and missing customer addresses may fall back to the administrator email. Sending failures, bounces, quota limits, note edits, or spam filtering may still prevent, delay, or duplicate delivery. Users are responsible for verifying reservation records and backing up their spreadsheet data.</p>
     </section>
 
     <section>
@@ -141,3 +148,4 @@
   </div>
 </body>
 </html>
+```[cite: 6, 7]
